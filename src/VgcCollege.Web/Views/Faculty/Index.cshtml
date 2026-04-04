@@ -1,0 +1,111 @@
+@model VgcCollege.Web.Models.ViewModels.FacultyDashboardViewModel
+@{
+    ViewData["Title"] = "Faculty Dashboard";
+    string DayName(int d) => ((DayOfWeek)d).ToString();
+}
+
+<h2>Faculty Dashboard</h2>
+
+<p>
+    <a class="btn btn-outline-primary btn-sm" asp-action="MarkAttendance">Mark attendance</a>
+</p>
+
+<h4>My assigned courses</h4>
+<table class="table table-sm">
+    <thead>
+    <tr>
+        <th>Course</th>
+        <th>Gradebook &amp; exams</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var course in Model.Courses)
+    {
+        <tr>
+            <td>@course.Name</td>
+            <td>
+                <a asp-action="EditAssignmentResult" asp-route-courseId="@course.Id" class="btn btn-outline-primary btn-sm">Gradebook (marks &amp; feedback)</a>
+                <a asp-action="EditExamResult" asp-route-courseId="@course.Id" class="btn btn-outline-secondary btn-sm">Exam marks</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h4>Course timetable (simplified)</h4>
+@if (!Model.TimetableSlots.Any())
+{
+    <p class="text-muted small">No timetable slots published for your courses yet.</p>
+}
+else
+{
+    <table class="table table-sm">
+        <thead>
+        <tr>
+            <th>Course</th>
+            <th>Day</th>
+            <th>Time</th>
+            <th>Room</th>
+            <th>Session</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var s in Model.TimetableSlots)
+        {
+            <tr>
+                <td>@s.Course?.Name</td>
+                <td>@DayName(s.DayOfWeek)</td>
+                <td>@s.StartTime — @s.EndTime</td>
+                <td>@(string.IsNullOrEmpty(s.Room) ? "—" : s.Room)</td>
+                <td>@s.Label</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<h4>My students (all assigned courses)</h4>
+<p class="text-muted small">Names only — use gradebook links above to enter marks.</p>
+<table class="table table-sm">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Student #</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var student in Model.Students)
+    {
+        <tr>
+            <td>@student.Name</td>
+            <td>@student.StudentNumber</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h4>Student contact details (tutor courses only)</h4>
+<p class="text-muted small">Email and phone are shown only for courses where you are marked as <strong>tutor</strong> (staff assignment).</p>
+<table class="table table-sm">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+    </tr>
+    </thead>
+    <tbody>
+    @if (!Model.ContactStudents.Any())
+    {
+        <tr><td colspan="3" class="text-muted">No tutor-only course assignments — contact list is empty.</td></tr>
+    }
+    @foreach (var student in Model.ContactStudents)
+    {
+        <tr>
+            <td>@student.Name</td>
+            <td>@student.Email</td>
+            <td>@student.Phone</td>
+        </tr>
+    }
+    </tbody>
+</table>

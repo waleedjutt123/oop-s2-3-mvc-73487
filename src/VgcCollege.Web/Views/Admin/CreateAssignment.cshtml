@@ -1,0 +1,34 @@
+@model VgcCollege.Web.Models.ViewModels.CreateAssignmentAdminViewModel
+@{
+    ViewData["Title"] = "Add assignment";
+}
+
+<h2>Add assignment — @Model.CourseName</h2>
+<p class="text-muted small">Faculty can enter marks and feedback for students enrolled in this course.</p>
+
+<form asp-action="CreateAssignment" method="post">
+    <input type="hidden" asp-for="CourseId" />
+    <input type="hidden" asp-for="CourseName" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="MaxScore" class="form-label"></label>
+        <input asp-for="MaxScore" class="form-control" />
+        <span asp-validation-for="MaxScore" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DueDate" class="form-label"></label>
+        <input asp-for="DueDate" class="form-control" />
+        <span asp-validation-for="DueDate" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

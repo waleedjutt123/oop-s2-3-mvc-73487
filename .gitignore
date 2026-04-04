@@ -1,0 +1,16 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+
+# Local SDK/runtime bootstrap (not for repo)
+.dotnet8/
+.dotnet8sdk/
+dotnet-install.ps1
+
+# Local SQLite data
+*.db
+*.db-shm
+*.db-wal

@@ -1,0 +1,30 @@
+@model IEnumerable<VgcCollege.Web.Models.Domain.AssignmentResult>
+@{
+    ViewData["Title"] = "My Assignment Results";
+}
+
+<h2>Academic progress — assignments</h2>
+<p class="text-muted small">Marks and feedback from your enrolled courses.</p>
+<a class="btn btn-secondary btn-sm mb-3" asp-action="Profile">Back to Profile</a>
+
+<table class="table table-sm">
+    <thead>
+    <tr>
+        <th>Course</th>
+        <th>Assignment</th>
+        <th>Score</th>
+        <th>Feedback</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var result in Model)
+    {
+        <tr>
+            <td>@result.Assignment?.Course?.Name</td>
+            <td>@result.Assignment?.Title</td>
+            <td>@result.Score / @result.Assignment?.MaxScore</td>
+            <td>@result.Feedback</td>
+        </tr>
+    }
+    </tbody>
+</table>

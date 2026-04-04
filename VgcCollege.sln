@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{2D3396D8-F6FD-43D5-A6FE-F708DD5CE094}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VgcCollege.Web", "src\VgcCollege.Web\VgcCollege.Web.csproj", "{E1AE37EE-F2AE-40AD-963C-0150C29F2F1D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{5940EDEF-561E-4880-BB8B-DDCE5F52B649}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VgcCollege.Tests", "tests\VgcCollege.Tests\VgcCollege.Tests.csproj", "{1CC6A87D-029E-4ACF-9B19-29558298E56A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E1AE37EE-F2AE-40AD-963C-0150C29F2F1D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E1AE37EE-F2AE-40AD-963C-0150C29F2F1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E1AE37EE-F2AE-40AD-963C-0150C29F2F1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E1AE37EE-F2AE-40AD-963C-0150C29F2F1D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1CC6A87D-029E-4ACF-9B19-29558298E56A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1CC6A87D-029E-4ACF-9B19-29558298E56A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1CC6A87D-029E-4ACF-9B19-29558298E56A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1CC6A87D-029E-4ACF-9B19-29558298E56A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{E1AE37EE-F2AE-40AD-963C-0150C29F2F1D} = {2D3396D8-F6FD-43D5-A6FE-F708DD5CE094}
+		{1CC6A87D-029E-4ACF-9B19-29558298E56A} = {5940EDEF-561E-4880-BB8B-DDCE5F52B649}
+	EndGlobalSection
+EndGlobal

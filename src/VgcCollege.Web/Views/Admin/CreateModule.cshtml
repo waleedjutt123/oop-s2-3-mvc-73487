@@ -1,0 +1,31 @@
+@model VgcCollege.Web.Models.ViewModels.CourseModuleViewModel
+@{
+    ViewData["Title"] = "Add module";
+}
+
+<h2>Add module</h2>
+
+<form asp-action="CreateModule" method="post">
+    <input type="hidden" asp-for="CourseId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CreditHours" class="form-label"></label>
+        <input asp-for="CreditHours" class="form-control" />
+        <span asp-validation-for="CreditHours" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" asp-action="ManageModules" asp-route-courseId="@Model.CourseId">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

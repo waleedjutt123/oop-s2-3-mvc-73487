@@ -1,0 +1,107 @@
+@model IEnumerable<VgcCollege.Web.Models.Domain.CourseModule>
+@{
+    ViewData["Title"] = "Course modules & assessments";
+    var courseId = (int)ViewBag.CourseId;
+    var courseName = (string)ViewBag.CourseName;
+    var assignments = (IEnumerable<VgcCollege.Web.Models.Domain.Assignment>)ViewBag.Assignments!;
+    var exams = (IEnumerable<VgcCollege.Web.Models.Domain.Exam>)ViewBag.Exams!;
+}
+
+<h2>@courseName — modules &amp; assessments</h2>
+
+<p>
+    <a class="btn btn-primary btn-sm" asp-action="CreateModule" asp-route-courseId="@courseId">Add module</a>
+    <a class="btn btn-success btn-sm" asp-action="CreateAssignment" asp-route-courseId="@courseId">Add assignment</a>
+    <a class="btn btn-dark btn-sm" asp-action="CreateExam" asp-route-courseId="@courseId">Add exam</a>
+    <a class="btn btn-secondary btn-sm" asp-action="Index">Back to admin</a>
+</p>
+
+<h5>Modules</h5>
+<table class="table table-sm">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Credit hours</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var m in Model)
+    {
+        <tr>
+            <td>@m.Title</td>
+            <td>@m.CreditHours</td>
+            <td>
+                <a class="btn btn-sm btn-outline-secondary" asp-action="EditModule" asp-route-id="@m.Id">Edit</a>
+                <form asp-action="DeleteModule" method="post" class="d-inline" onsubmit="return confirm('Delete this module?');">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@m.Id" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h5>Assignments</h5>
+<table class="table table-sm">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Due</th>
+        <th>Max</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var a in assignments)
+    {
+        <tr>
+            <td>@a.Title</td>
+            <td>@a.DueDate</td>
+            <td>@a.MaxScore</td>
+            <td>
+                <form asp-action="DeleteAssignment" method="post" class="d-inline" onsubmit="return confirm('Delete this assignment and all marks?');">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@a.Id" />
+                    <input type="hidden" name="redirectToCourseId" value="@courseId" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h5>Exams</h5>
+<table class="table table-sm">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Date</th>
+        <th>Max</th>
+        <th>Released</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var e in exams)
+    {
+        <tr>
+            <td>@e.Title</td>
+            <td>@e.Date</td>
+            <td>@e.MaxScore</td>
+            <td>@(e.ResultsReleased ? "Yes" : "No")</td>
+            <td>
+                <form asp-action="DeleteExam" method="post" class="d-inline" onsubmit="return confirm('Delete this exam and all results?');">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@e.Id" />
+                    <input type="hidden" name="redirectToCourseId" value="@courseId" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

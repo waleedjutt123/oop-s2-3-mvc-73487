@@ -1,0 +1,41 @@
+@model VgcCollege.Web.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h2>Login</h2>
+
+<form asp-action="Login" method="post" class="mt-3">
+    <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="RememberMe" class="form-check-input" />
+        <label asp-for="RememberMe" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Login</button>
+</form>
+
+<hr />
+<p class="mb-1"><strong>Demo Accounts</strong></p>
+<ul>
+    <li>Admin: admin@vgc.ie / Admin123!</li>
+    <li>Faculty: faculty@vgc.ie / Faculty123!</li>
+    <li>Student 1: student1@vgc.ie / Student123!</li>
+    <li>Student 2: student2@vgc.ie / Student123!</li>
+</ul>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

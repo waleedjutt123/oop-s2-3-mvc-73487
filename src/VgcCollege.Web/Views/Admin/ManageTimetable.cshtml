@@ -1,0 +1,48 @@
+@model IEnumerable<VgcCollege.Web.Models.Domain.CourseTimetableSlot>
+@{
+    ViewData["Title"] = "Timetable";
+    var courseId = (int)ViewBag.CourseId;
+    var courseName = (string)ViewBag.CourseName;
+    string DayName(int d) => ((DayOfWeek)d).ToString();
+}
+
+<h2>Timetable — @courseName</h2>
+<p class="text-muted small">Simplified weekly slots (day + time + room). Brief allows a basic timetable instead of full scheduling software.</p>
+
+<p>
+    <a class="btn btn-primary btn-sm" asp-action="CreateTimetableSlot" asp-route-courseId="@courseId">Add slot</a>
+    <a class="btn btn-secondary btn-sm" asp-action="Index">Back to admin</a>
+</p>
+
+<table class="table table-sm">
+    <thead>
+    <tr>
+        <th>Day</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Room</th>
+        <th>Label</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@DayName(s.DayOfWeek)</td>
+            <td>@s.StartTime</td>
+            <td>@s.EndTime</td>
+            <td>@s.Room</td>
+            <td>@s.Label</td>
+            <td>
+                <a class="btn btn-sm btn-outline-secondary" asp-action="EditTimetableSlot" asp-route-id="@s.Id">Edit</a>
+                <form asp-action="DeleteTimetableSlot" method="post" class="d-inline" onsubmit="return confirm('Delete this slot?');">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@s.Id" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

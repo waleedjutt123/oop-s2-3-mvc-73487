@@ -1,0 +1,34 @@
+@model VgcCollege.Web.Models.ViewModels.ExamResultEditViewModel
+@{
+    ViewData["Title"] = "Edit Exam Result";
+}
+
+<h2>Edit Exam Result</h2>
+
+<form asp-action="EditExamResult" method="post">
+    <input asp-for="CourseId" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="ExamId" class="form-label"></label>
+        <select asp-for="ExamId" asp-items="Model.Exams" class="form-select">
+            <option value="">-- select exam --</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="StudentProfileId" class="form-label"></label>
+        <select asp-for="StudentProfileId" asp-items="Model.Students" class="form-select">
+            <option value="">-- select student --</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Score" class="form-label"></label>
+        <input asp-for="Score" class="form-control" />
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

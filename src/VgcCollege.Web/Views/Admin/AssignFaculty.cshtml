@@ -1,0 +1,34 @@
+@model VgcCollege.Web.Models.ViewModels.FacultyAssignmentViewModel
+@{
+    ViewData["Title"] = "Assign Faculty";
+}
+
+<h2>Assign Faculty to Course</h2>
+
+<form asp-action="AssignFaculty" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="FacultyProfileId" class="form-label"></label>
+        <select asp-for="FacultyProfileId" asp-items="Model.Faculty" class="form-select">
+            <option value="">-- select faculty --</option>
+        </select>
+        <span asp-validation-for="FacultyProfileId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CourseId" class="form-label"></label>
+        <select asp-for="CourseId" asp-items="Model.Courses" class="form-select">
+            <option value="">-- select course --</option>
+        </select>
+        <span asp-validation-for="CourseId" class="text-danger"></span>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="IsTutor" class="form-check-input" />
+        <label asp-for="IsTutor" class="form-check-label">Tutor permission (contact details)</label>
+    </div>
+    <button class="btn btn-primary" type="submit">Assign</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

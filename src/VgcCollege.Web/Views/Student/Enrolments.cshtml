@@ -1,0 +1,63 @@
+@model VgcCollege.Web.Models.ViewModels.StudentEnrolmentsViewModel
+@{
+    ViewData["Title"] = "My Enrolments";
+    string DayName(int d) => ((DayOfWeek)d).ToString();
+    var courseNameById = Model.Enrolments.Where(e => e.Course != null).ToDictionary(e => e.CourseId, e => e.Course!.Name);
+}
+
+<h2>My courses</h2>
+<a class="btn btn-secondary btn-sm mb-3" asp-action="Profile">Back to Profile</a>
+
+<table class="table table-sm">
+    <thead>
+    <tr>
+        <th>Course</th>
+        <th>Branch</th>
+        <th>Status</th>
+        <th>Enrol Date</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var enrol in Model.Enrolments)
+    {
+        <tr>
+            <td>@enrol.Course?.Name</td>
+            <td>@enrol.Course?.Branch?.Name</td>
+            <td>@enrol.Status</td>
+            <td>@enrol.EnrolDate</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h4 class="mt-4">Timetable (simplified)</h4>
+@if (!Model.TimetableSlots.Any())
+{
+    <p class="text-muted small">No timetable published for your enrolled courses yet.</p>
+}
+else
+{
+    <table class="table table-sm">
+        <thead>
+        <tr>
+            <th>Course</th>
+            <th>Day</th>
+            <th>Time</th>
+            <th>Room</th>
+            <th>Session</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var s in Model.TimetableSlots)
+        {
+            <tr>
+                <td>@(courseNameById.GetValueOrDefault(s.CourseId, "?"))</td>
+                <td>@DayName(s.DayOfWeek)</td>
+                <td>@s.StartTime — @s.EndTime</td>
+                <td>@(string.IsNullOrEmpty(s.Room) ? "—" : s.Room)</td>
+                <td>@s.Label</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

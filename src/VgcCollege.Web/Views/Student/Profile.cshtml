@@ -1,0 +1,48 @@
+@model VgcCollege.Web.Models.Domain.StudentProfile
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<h2>My Profile</h2>
+@if (ViewData["Message"] is not null)
+{
+    <div class="alert alert-success">@ViewData["Message"]</div>
+}
+
+<div class="mb-3 d-flex gap-2">
+    <a class="btn btn-outline-secondary btn-sm" asp-action="Enrolments">My Enrolments</a>
+    <a class="btn btn-outline-secondary btn-sm" asp-action="Assignments">My Assignment Results</a>
+    <a class="btn btn-outline-secondary btn-sm" asp-action="Exams">My Exam Results (Released)</a>
+</div>
+
+<form asp-action="Profile" method="post">
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="IdentityUserId" type="hidden" />
+    <input asp-for="StudentNumber" type="hidden" />
+    <input asp-for="Email" type="hidden" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Phone" class="form-label"></label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Address" class="form-label"></label>
+        <input asp-for="Address" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="DOB" class="form-label"></label>
+        <input asp-for="DOB" class="form-control" />
+    </div>
+    <p><strong>Student Number:</strong> @Model.StudentNumber</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <button class="btn btn-primary" type="submit">Update Profile</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,29 @@
+@model IEnumerable<VgcCollege.Web.Models.Domain.AttendanceRecord>
+@{
+    ViewData["Title"] = "My Attendance";
+}
+
+<h2>My Attendance</h2>
+<a class="btn btn-secondary btn-sm mb-3" asp-action="Profile">Back to Profile</a>
+
+<table class="table table-sm">
+    <thead>
+    <tr>
+        <th>Course</th>
+        <th>Week</th>
+        <th>Session date</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.CourseEnrolment?.Course?.Name</td>
+            <td>@r.WeekNumber</td>
+            <td>@r.SessionDate</td>
+            <td>@(r.Present ? "Present" : "Absent")</td>
+        </tr>
+    }
+    </tbody>
+</table>

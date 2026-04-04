@@ -1,0 +1,52 @@
+@model IEnumerable<VgcCollege.Web.Models.ViewModels.StudentExamStatusRow>
+@{
+    ViewData["Title"] = "My Exams";
+}
+
+<h2>My Exams</h2>
+<p class="text-muted small">Until results are released, status shows as provisional / pending. Scores appear only after the administrator releases that exam.</p>
+<a class="btn btn-secondary btn-sm mb-3" asp-action="Profile">Back to Profile</a>
+
+<table class="table table-sm">
+    <thead>
+    <tr>
+        <th>Course</th>
+        <th>Exam</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Score</th>
+        <th>Grade</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var row in Model)
+    {
+        <tr>
+            <td>@row.CourseName</td>
+            <td>@row.ExamTitle</td>
+            <td>@row.ExamDate</td>
+            <td>@row.StatusDisplay</td>
+            <td>
+                @if (row.ResultsReleased && row.Score.HasValue)
+                {
+                    <span>@row.Score / @row.MaxScore</span>
+                }
+                else
+                {
+                    <span class="text-muted">—</span>
+                }
+            </td>
+            <td>
+                @if (row.ResultsReleased && !string.IsNullOrEmpty(row.Grade))
+                {
+                    @row.Grade
+                }
+                else
+                {
+                    <span class="text-muted">—</span>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
